@@ -16,6 +16,7 @@ ME, MAX_AUTHORS = "Koldobskiy", 6
 
 # Left out: proceedings journals (not in the WoS Core journal indexes), errata and corrigenda.
 SKIP_JOURNALS = {"EPJ Web of Conferences"}
+FULL_NAMES = {"Riv. del Nuovo Cim.": "La Rivista del Nuovo Cimento"}
 SKIP_DOIS = {"10.1017/rdc.2026.10294"}  # corrigendum with the same title as the paper
 KEEP_CASE = ("PAMELA", "Earth", "July", "December")
 
@@ -43,6 +44,14 @@ def authors_html(names):
     return ", ".join(out[:3]) + (", et al." if me < 3 else f", … {out[me]}, et al.")
 
 
+def reference_html(it):
+    """Return '<b>Journal</b>, volume, pages'; papers without a volume are marked online first."""
+    journal = FULL_NAMES.get(it["journal"], it["journal"])
+    pages = str(it["pages"] or "").replace("-", "–")
+    parts = [str(it["volume"] or "online first"), pages]
+    return f"<b>{html.escape(journal)}</b>, " + ", ".join(html.escape(x) for x in parts if x)
+
+
 def main():
     """Collect, de-duplicate and write the list between the PUBS markers."""
     seen, pubs = set(), []
@@ -66,8 +75,8 @@ def main():
             text = html.escape(title)
             if it["doi"]:
                 text = f'<a href="https://doi.org/{html.escape(it["doi"])}">{text}</a>'
-            ref = " ".join(html.escape(str(x)) for x in (it["journal"], it["volume"]) if x)
-            rows.append(f'<li>{text}<span class="meta">{authors_html(names).rstrip(".")}. {ref}</span></li>')
+            rows.append(f'<li>{text}<span class="meta">{authors_html(names)}</span>'
+                        f'<span class="meta">{reference_html(it)}</span></li>')
         rows.append("</ul>")
     page = Path(__file__).with_name("index.html")
     head, rest = page.read_text().split("<!-- PUBS:START -->")
