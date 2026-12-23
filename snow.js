@@ -44,7 +44,8 @@
     flakes = Array.from({ length: Math.min(260, Math.round(w * h / 5500)) }, flake);
   }
   function draw(now) {
-    const dt = Math.min((now - last) / 1000, 0.05);
+    // The first frame's timestamp can precede `last`; a negative step would make the wind NaN.
+    const dt = Math.max(0, Math.min((now - last) / 1000, 0.05));
     last = now; time += dt;
     const wind = stepWind(dt);
     ctx.clearRect(0, 0, w, h);
