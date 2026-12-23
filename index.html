@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sergey Koldobskiy</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root { color-scheme: light dark; --bg:#f7f6f3; --fg:#24262b; --dim:#666a73; --line:#dddcd7; --link:#285f9e; --snow:#8fa6c2; }
 @media (prefers-color-scheme: dark) {
@@ -11,12 +12,14 @@
 }
 * { box-sizing:border-box }
 html { scroll-behavior:smooth }
-body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 ui-sans-serif,system-ui,sans-serif }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif }
 #snow { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:-1 }
 main, nav { max-width:700px; margin:auto; padding:0 22px }
 nav { display:flex; flex-wrap:wrap; gap:8px 22px; padding-top:28px; font-size:15px }
 nav button { margin-left:auto; font:inherit; color:var(--dim); background:none; border:0; padding:0; cursor:pointer }
 a { color:var(--link); text-decoration-thickness:1px; text-underline-offset:3px }
+h1, h2 { font-family:'IBM Plex Mono',ui-monospace,monospace }
+h1, h2, h3, b { font-weight:600 }
 h1 { font-size:36px; line-height:1.15; margin:72px 0 12px; letter-spacing:-.02em }
 h2 { font-size:22px; margin:64px 0 14px; padding-top:14px; border-top:1px solid var(--line) }
 h3 { font-size:15px; color:var(--dim); margin:28px 0 6px }
