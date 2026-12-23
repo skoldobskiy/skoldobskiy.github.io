@@ -16,7 +16,26 @@ ME, MAX_AUTHORS = "Koldobskiy", 6
 
 # Left out: proceedings journals (not in the WoS Core journal indexes), errata and corrigenda.
 SKIP_JOURNALS = {"EPJ Web of Conferences"}
-FULL_NAMES = {"Riv. del Nuovo Cim.": "La Rivista del Nuovo Cimento"}
+SHORT_NAMES = {
+    "Advances in Space Research": "Adv. Space Res.",
+    "Astronomy & Astrophysics": "Astron. Astrophys.",
+    "Astroparticle Physics": "Astropart. Phys.",
+    "Astrophysics and Space Science": "Astrophys. Space Sci.",
+    "JETP Letters": "JETP Lett.",
+    "Journal of Geophysical Research: Space Physics": "J. Geophys. Res. Space Phys.",
+    "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences":
+        "Philos. Trans. R. Soc. A",
+    "Physical Review D": "Phys. Rev. D",
+    "Physical Review Letters": "Phys. Rev. Lett.",
+    "Physics Reports": "Phys. Rep.",
+    "Radiocarbon": "Radiocarbon",
+    "Riv. del Nuovo Cim.": "Riv. Nuovo Cim.",
+    "Solar Physics": "Sol. Phys.",
+    "Space Science Reviews": "Space Sci. Rev.",
+    "Space Weather": "Space Weather",
+    "The Astrophysical Journal": "Astrophys. J.",
+    "The Astrophysical Journal Letters": "Astrophys. J. Lett.",
+}
 SKIP_DOIS = {"10.1017/rdc.2026.10294"}  # corrigendum with the same title as the paper
 KEEP_CASE = ("PAMELA", "Earth", "July", "December")
 
@@ -45,10 +64,12 @@ def authors_html(names):
 
 
 def reference_html(it):
-    """Return '<b>Journal</b>, volume, pages'; papers without a volume are marked online first."""
-    journal = FULL_NAMES.get(it["journal"], it["journal"])
+    """Return '<b>Journal</b>, volume, pages'; papers without a volume are marked in press."""
+    if it["journal"] not in SHORT_NAMES:
+        raise ValueError(f"Add a short name for {it['journal']!r} to SHORT_NAMES")
+    journal = SHORT_NAMES[it["journal"]]
     pages = str(it["pages"] or "").replace("-", "–")
-    parts = [str(it["volume"] or "online first"), pages]
+    parts = [str(it["volume"]), pages] if it["volume"] else ["in press"]
     return f"<b>{html.escape(journal)}</b>, " + ", ".join(html.escape(x) for x in parts if x)
 
 
