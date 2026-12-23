@@ -15,18 +15,26 @@ ME, MAX_AUTHORS = "Koldobskiy", 6
 
 
 # Left out: proceedings journals (not in the WoS Core journal indexes), errata and corrigenda.
-SKIP_JOURNALS = {"EPJ Web of Conferences"}
+SKIP_JOURNALS = {
+    "EPJ Web of Conferences",
+    "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, "
+    "Detectors and Associated Equipment",  # two conference-issue papers, left out on request
+}
 SHORT_NAMES = {
     "Advances in Space Research": "Adv. Space Res.",
     "Astronomy & Astrophysics": "Astron. Astrophys.",
     "Astroparticle Physics": "Astropart. Phys.",
     "Astrophysics and Space Science": "Astrophys. Space Sci.",
+    "Cosmic Research": "Cosm. Res.",
+    "Instruments and Experimental Techniques": "Instrum. Exp. Tech.",
     "JETP Letters": "JETP Lett.",
+    "Journal of Experimental and Theoretical Physics": "J. Exp. Theor. Phys.",
     "Journal of Geophysical Research: Space Physics": "J. Geophys. Res. Space Phys.",
     "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences":
         "Philos. Trans. R. Soc. A",
     "Physical Review D": "Phys. Rev. D",
     "Physical Review Letters": "Phys. Rev. Lett.",
+    "Physics of Atomic Nuclei": "Phys. At. Nucl.",
     "Physics Reports": "Phys. Rep.",
     "Radiocarbon": "Radiocarbon",
     "Riv. del Nuovo Cim.": "Riv. Nuovo Cim.",
@@ -76,8 +84,9 @@ def reference_html(it):
 def main():
     """Collect, de-duplicate and write the list between the PUBS markers."""
     seen, pubs = set(), []
-    for it in ZoteroBridge().search(ME, limit=1000):
-        names = [f"{(a['firstName'] or '')[:1]}. {a['lastName']}".lstrip(". ")
+    for it in ZoteroBridge().search("Koldobsk", limit=1000):
+        # Some journals print Koldobskii or Koldobsky; use one spelling.
+        names = [f"{(a['firstName'] or '')[:1]}. {re.sub(r'^Koldobsk(ii|y)$', ME, a['lastName'])}".lstrip(". ")
                  for a in it["authors"] if a["type"] == "author"]
         title = clean_title(it["title"])
         if (it["journal"] in SKIP_JOURNALS or (it["doi"] or "").lower() in SKIP_DOIS
